@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O Infiltrado — Blefe, Dedução e Fuga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="rules.js"></script>
+  <script defer src="ai.js"></script>
+  <script defer src="icons.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- TELA INICIAL -->
+  <main id="screen-start" class="start-screen">
+    <div class="start-container">
+      <div class="start-topbar">
+        <a href="index.html" class="back-to-site">← Página do jogo</a>
+      </div>
+      <header class="start-hero">
+        <div class="hero-crest" aria-hidden="true">
+          <span class="crest-card crest-black">♠</span>
+          <span class="crest-card crest-red">♦</span>
+          <span class="crest-card crest-red">♥</span>
+          <span class="crest-card crest-black">♣</span>
+        </div>
+        <p class="hero-kicker">EDIÇÃO DIGITAL • JOGO DE BLEFE E DEDUÇÃO</p>
+        <h1 class="hero-title">O Infiltrado</h1>
+        <p class="hero-subtitle">9 suspeitos. 5 rodadas. Blefe, dedução e duas rotas de fuga.</p>
+      </header>
+
+      <!-- MODO PRINCIPAL -->
+      <section class="setup-block" aria-label="Modo de jogo">
+        <h2 class="section-label">1. Como deseja jogar?</h2>
+        <div class="mode-toggle-grid">
+          <button id="mode-solo" type="button" class="mode-card is-selected">
+            <div class="mode-card-head">
+              <span class="mode-icon-wrap">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              </span>
+              <span class="mode-tag">1 JOGADOR</span>
+            </div>
+            <h3>Solo</h3>
+            <p>Enfrente a cidade em uma partida rápida de gato e rato.</p>
+          </button>
+
+          <button id="mode-local-2p" type="button" class="mode-card">
+            <div class="mode-card-head">
+              <span class="mode-icon-wrap">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a4.5 4.5 0 0 1 5 4.5"/></svg>
+              </span>
+              <span class="mode-tag">2 JOGADORES</span>
+            </div>
+            <h3>Em Dupla (Mesma Tela)</h3>
+            <p>Passem o aparelho com cortina de sigilo entre cada jogada.</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- OPÇÕES SOLO -->
+      <div id="solo-options" class="solo-options">
+        <section class="setup-block" aria-label="Escolha seu papel">
+          <h2 class="section-label">2. Escolha seu papel</h2>
+          <div class="role-grid">
+            <button id="role-investigator" type="button" class="role-card is-selected">
+              <div class="role-card-icon role-inv">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16" y2="16"/></svg>
+              </div>
+              <div class="role-card-copy">
+                <div class="role-card-top">
+                  <h3>Investigador</h3>
+                  <span class="pill-rec">Recomendado</span>
+                </div>
+                <p>Vigie os distritos, peça álibis e dê voz de prisão antes da 5ª rodada.</p>
+              </div>
+            </button>
+
+            <button id="role-conspirator" type="button" class="role-card">
+              <div class="role-card-icon role-con">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c4-2 12-2 16 0v4c0 4-3.5 7-8 7s-8-3-8-7V8z"/><path d="M7.5 11.5h3"/><path d="M13.5 11.5h3"/></svg>
+              </div>
+              <div class="role-card-copy">
+                <div class="role-card-top">
+                  <h3>Conspirador</h3>
+                </div>
+                <p>Proteja o Infiltrado por 5 rodadas ou arme a fuga pelo Porto ou Estação.</p>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <section class="setup-block" aria-label="Estilo do oponente">
+          <div class="personality-bar">
+            <div class="personality-label">
+              <span class="section-label" style="margin:0">3. Estilo do Oponente</span>
+            </div>
+            <div class="personality-choices">
+              <button id="diff-iniciante" type="button" class="persona-btn">
+                <strong>Novato</strong>
+                <span>Direto ao ponto</span>
+              </button>
+              <button id="diff-esperto" type="button" class="persona-btn is-selected">
+                <strong>Raposa</strong>
+                <span>Lê seus padrões e blefa pesado</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="start-actions">
+        <button id="btn-start-game" type="button" class="btn btn-primary btn-lg">
+          Iniciar Investigação
+        </button>
+        <button id="btn-open-rules-start" type="button" class="btn btn-secondary">
+          Regras &amp; Baralho Real
+        </button>
+      </div>
+
+      <footer class="stats-strip" aria-label="Registro da carreira">
+        <div class="stat-item">
+          <span class="stat-label">Partidas</span>
+          <strong id="stat-games" class="stat-val">0</strong>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-label">Investigador</span>
+          <strong id="stat-inv-wins" class="stat-val">0</strong>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-label">Conspirador</span>
+          <strong id="stat-con-wins" class="stat-val">0</strong>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-label">Sequência</span>
+          <strong id="stat-streak" class="stat-val">0</strong>
+        </div>
+        <button id="btn-reset-stats" type="button" class="btn-link-muted" title="Zerar placar">Zerar</button>
+      </footer>
+
+      <p class="author-credit">Criado por Maicon • © 2026 O Infiltrado — Todos os direitos reservados</p>
+    </div>
+  </main>
+
+  <!-- MESA DE JOGO -->
+  <div id="screen-game" class="game-screen hidden">
+    <header class="top-hud">
+      <div class="hud-left">
+        <button id="btn-home" type="button" class="btn btn-ghost btn-sm" title="Voltar ao menu inicial">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="11 18 5 12 11 6"/></svg>
+          <span>Menu</span>
+        </button>
+        <div class="hud-title-group">
+          <span class="hud-brand">O Infiltrado</span>
+          <span id="role-badge" class="role-badge">Investigador</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-clock" aria-label="Progresso das 5 rodadas">
+          <span class="hud-meter-label">RODADA</span>
+          <div id="round-track" class="round-track"></div>
+        </div>
+
+        <div id="porto-meter" class="escape-meter" title="Vitória do Conspirador ao fim da rodada se houver 3+ suspeitos no Porto incluindo o Infiltrado">
+          <svg class="svg-icon meter-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><line x1="12" y1="7" x2="12" y2="21"/><line x1="8" y1="10" x2="16" y2="10"/><path d="M5 14a7 7 0 0 0 14 0"/></svg>
+          <span class="meter-label">Porto</span>
+          <div id="porto-pips" class="meter-pips"></div>
+          <strong id="porto-count" class="meter-count">1/3</strong>
+        </div>
+
+        <div id="station-meter" class="escape-meter" title="Vitória do Conspirador ao fim da rodada se o Infiltrado ficar sozinho na Estação com Mansão e Hospital vazios">
+          <svg class="svg-icon meter-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="13" rx="2"/><line x1="6" y1="11" x2="18" y2="11"/><circle cx="9.5" cy="14" r="1"/><circle cx="14.5" cy="14" r="1"/><line x1="8" y1="17" x2="6" y2="21"/><line x1="16" y1="17" x2="18" y2="21"/></svg>
+          <span class="meter-label">Estação</span>
+          <div id="station-pips" class="meter-pips"></div>
+          <strong id="station-count" class="meter-count">0/2</strong>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-toggle-guide" type="button" class="btn btn-chip is-active" title="Exibir dicas contextuais">
+          Dicas: ON
+        </button>
+        <button id="btn-toggle-sound" type="button" class="btn btn-chip is-active" title="Ativar ou silenciar som">
+          Som
+        </button>
+        <button id="btn-open-rules-game" type="button" class="btn btn-chip" title="Ver regras e guia do baralho real">
+          Regras
+        </button>
+      </div>
+    </header>
+
+    <div class="table-layout">
+      <!-- COLUNA ESQUERDA: MAPA DA CIDADE -->
+      <section class="board-column" aria-label="Mapa 3 por 3 da cidade">
+        <div class="board-frame">
+          <div id="city-grid" class="city-grid"></div>
+          <svg id="board-fx-svg" class="board-fx-svg" aria-hidden="true"></svg>
+          <div id="board-stamp-layer" class="board-stamp-layer" aria-hidden="true"></div>
+        </div>
+
+        <div id="alibis-strip" class="alibis-strip">
+          <div class="alibis-row">
+            <span class="alibis-label">Álibis confirmados:</span>
+            <div id="alibis-list" class="alibis-list">
+              <span class="alibis-empty">Nenhum suspeito descartado</span>
+            </div>
+          </div>
+          <span id="notebook-hint" class="notebook-hint">Dica: clique com botão direito em um suspeito para anotar (?, !, ×)</span>
+        </div>
+      </section>
+
+      <!-- COLUNA DIREITA: CONSOLE TÁTICO -->
+      <aside class="control-column">
+        <section id="phase-banner" class="panel phase-banner" aria-live="polite">
+          <div class="phase-header">
+            <span id="phase-title" class="phase-title">Preparando mesa...</span>
+          </div>
+          <p id="phase-instruction" class="phase-instruction"></p>
+          <div id="guide-tip-box" class="guide-tip-box">
+            <span class="guide-badge">NOTA</span>
+            <p id="guide-tip-text"></p>
+          </div>
+        </section>
+
+        <section id="action-tray" class="panel action-tray"></section>
+
+        <section id="side-tabs" class="panel side-tabs">
+          <div class="tab-bar" role="tablist">
+            <button id="tab-btn-log" type="button" class="tab-btn is-active" role="tab" aria-selected="true">Diário do Caso</button>
+            <button id="tab-btn-ref" type="button" class="tab-btn" role="tab" aria-selected="false">Naipes &amp; Fugas</button>
+          </div>
+
+          <div id="tab-pane-log" class="tab-pane">
+            <ul id="event-log" class="event-log"></ul>
+          </div>
+
+          <div id="tab-pane-ref" class="tab-pane hidden">
+            <div class="suit-ref-grid">
+              <div class="suit-ref-item">
+                <span class="suit-sym suit-black">♠</span>
+                <div><strong>Espadas — Fuga</strong><small>Move 1 suspeito para local vizinho</small></div>
+              </div>
+              <div class="suit-ref-item">
+                <span class="suit-sym suit-red">♦</span>
+                <div><strong>Ouros — Suborno</strong><small>Trava este local contra interrogatório</small></div>
+              </div>
+              <div class="suit-ref-item">
+                <span class="suit-sym suit-red">♥</span>
+                <div><strong>Copas — Multidão</strong><small>Troca 2 suspeitos de locais vizinhos</small></div>
+              </div>
+              <div class="suit-ref-item">
+                <span class="suit-sym suit-black">♣</span>
+                <div><strong>Paus — Blefe</strong><small>Sem efeito (apenas distração)</small></div>
+              </div>
+            </div>
+            <div class="escape-ref-list">
+              <div class="escape-ref-item">
+                <strong>Porto (canto superior esquerdo)</strong>
+                <span>3+ suspeitos no local com o Infiltrado entre eles ao fim da rodada.</span>
+              </div>
+              <div class="escape-ref-item">
+                <strong>Estação (canto inferior direito)</strong>
+                <span>Infiltrado sozinho na Estação com Mansão e Hospital vazios ao fim da rodada.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- CORTINA DE PRIVACIDADE (MODO EM DUPLA) -->
+  <div id="privacy-overlay" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="privacy-card">
+      <span id="privacy-badge" class="privacy-badge">PAUSA DE SIGILO</span>
+      <h2 id="privacy-title">Passe o aparelho para o Conspirador</h2>
+      <p id="privacy-desc">Confira se o outro jogador não está olhando antes de revelar sua mão e o Infiltrado.</p>
+      <button id="btn-privacy-ready" type="button" class="btn btn-primary btn-lg">
+        Estou pronto — Revelar turno
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL DE REGRAS E BARALHO REAL -->
+  <div id="modal-rules" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
+    <div class="modal-card modal-rules">
+      <header class="modal-header">
+        <div>
+          <span class="modal-kicker">MANUAL DO JOGADOR</span>
+          <h2 id="rules-modal-title">Regras &amp; Guia de Mesa</h2>
+        </div>
+        <button id="btn-close-rules" type="button" class="btn-icon-close" aria-label="Fechar">✕</button>
+      </header>
+
+      <div class="modal-tabs" role="tablist">
+        <button id="rules-tab-digital" type="button" class="tab-btn is-active" role="tab">Como Jogar</button>
+        <button id="rules-tab-tabletop" type="button" class="tab-btn" role="tab">Na Mesa (Baralho Real)</button>
+      </div>
+
+      <div class="modal-body rules-content">
+        <div id="rules-pane-digital" class="rules-pane">
+          <div class="rules-grid">
+            <div class="rule-block">
+              <h4>Objetivo dos Papéis</h4>
+              <ul>
+                <li><strong>Investigador:</strong> tem até <strong>5 rodadas</strong> para descobrir quem é o Infiltrado e dar <strong>Voz de Prisão</strong> no suspeito certo.</li>
+                <li><strong>Conspirador:</strong> vence ao fim de qualquer rodada se cumprir 1 de 3 metas:
+                  <br>• Sobreviver até o fim da <strong>5ª rodada</strong>;
+                  <br>• <strong>Porto (Multidão):</strong> 3+ suspeitos no Porto com o Infiltrado entre eles;
+                  <br>• <strong>Estação (Sem Testemunhas):</strong> o Infiltrado sozinho na Estação com Mansão e Hospital vazios.
+                </li>
+              </ul>
+            </div>
+
+            <div class="rule-block">
+              <h4>Poder dos 4 Naipes</h4>
+              <ul>
+                <li><strong>♠ Espadas (Fuga):</strong> move 1 suspeito do local para um vizinho ortogonal.</li>
+                <li><strong>♦ Ouros (Suborno):</strong> trava o local nesta rodada (sem interrogatório ali).</li>
+                <li><strong>♥ Copas (Multidão):</strong> troca 1 suspeito do local com 1 de um vizinho.</li>
+                <li><strong>♣ Paus (Blefe):</strong> não faz nada — pura distração.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rule-block">
+            <h4>Fluxo de Cada Rodada</h4>
+            <ol class="rules-steps">
+              <li><strong>Blefe:</strong> o Conspirador escolhe 2 cartas da mão de 4 (pode clicar ou arrastar) e coloca viradas para baixo em 2 locais diferentes.</li>
+              <li><strong>Vigilância:</strong> o Investigador escolhe 1 local para vigiar (cobrindo esse local e seus vizinhos em cruz).</li>
+              <li><strong>Revelação:</strong> as 2 cartas são viradas e seus efeitos são aplicados na ordem.</li>
+              <li><strong>Interrogatório:</strong> o Investigador escolhe 1 suspeito dentro da Vigilância (não travado por ♦):
+                <ul>
+                  <li><strong>Pedir Álibi:</strong> inocentes saem do mapa; se acertar o Infiltrado, ele fica marcado com <strong>!</strong> ("Sem álibi").</li>
+                  <li><strong>Voz de Prisão:</strong> se acertar o Infiltrado, vence na hora. Se errar, perde 1 rodada inteira!</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div id="rules-pane-tabletop" class="rules-pane hidden">
+          <div class="rules-grid">
+            <div class="rule-block">
+              <h4>Material para Jogar na Mesa</h4>
+              <ul>
+                <li><strong>1 folha de papel</strong> com grid 3×3: Porto, Praça, Farol / Mercado, Prefeitura, Mansão / Beco, Hospital, Estação.</li>
+                <li><strong>24 cartas de baralho comum:</strong> apenas valores <strong>Ás a 6</strong> dos 4 naipes.</li>
+                <li><strong>9 marcadores pequenos</strong> (moedas, feijões ou peças #1 a #9), 1 em cada local no início.</li>
+                <li><strong>9 papéis ou cartas extras</strong> para o Conspirador sortear em segredo quem é o Infiltrado.</li>
+              </ul>
+            </div>
+
+            <div class="rule-block">
+              <h4>Dicas para a Partida Física</h4>
+              <ul>
+                <li><strong>O número da carta não importa:</strong> apenas o naipe define o efeito (Ás a 6 servem apenas para compor o baralho equilibrado de 24 cartas).</li>
+                <li><strong>Pistas de fugas frustradas:</strong> se uma rodada terminar com 3+ pessoas no Porto (ou 1 sozinha na Estação sem vizinhos) e o Conspirador não declarar vitória, o Investigador descobre que o Infiltrado não está lá!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button id="btn-close-rules-bottom" type="button" class="btn btn-primary">Voltar para a mesa</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL DE FIM DE JOGO (ARQUIVO DO CASO) -->
+  <div id="modal-gameover" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-winner">
+    <div class="modal-card modal-gameover">
+      <div id="gameover-banner" class="gameover-banner">
+        <div id="gameover-stamp" class="gameover-stamp">ENCERRADO</div>
+        <span id="gameover-award" class="gameover-award">Caso Arquivado</span>
+        <span id="gameover-winner" class="gameover-winner">Vitória!</span>
+        <p id="gameover-reason" class="gameover-reason"></p>
+      </div>
+
+      <div class="dossier-box">
+        <div class="dossier-reveal">
+          <div id="dossier-avatar" class="dossier-avatar"></div>
+          <div class="dossier-locs">
+            <div class="dossier-identity">
+              <strong id="dossier-infiltrator-name">01 • Marina</strong>
+              <span id="dossier-infiltrator-role" class="dossier-role">Estivadora</span>
+            </div>
+            <div><span>Início:</span> <strong id="dossier-home-loc">Porto</strong></div>
+            <div><span>Fim:</span> <strong id="dossier-end-loc">Porto</strong></div>
+            <div><span>Trajeto:</span> <strong id="dossier-trail" class="dossier-trail">Porto</strong></div>
+          </div>
+        </div>
+
+        <div class="dossier-stats">
+          <div class="dossier-stat">
+            <span>Rodadas</span>
+            <strong id="dossier-rounds">1/5</strong>
+          </div>
+          <div class="dossier-stat">
+            <span>Álibis limpos</span>
+            <strong id="dossier-cleared">0/8</strong>
+          </div>
+          <div class="dossier-stat">
+            <span>No Porto</span>
+            <strong id="dossier-porto">1/3</strong>
+          </div>
+        </div>
+      </div>
+
+      <footer class="gameover-actions">
+        <button id="btn-play-again" type="button" class="btn btn-primary">Jogar Novamente</button>
+        <button id="btn-swap-role" type="button" class="btn btn-secondary">Trocar de Papel</button>
+        <button id="btn-gameover-menu" type="button" class="btn btn-ghost">Menu Inicial</button>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

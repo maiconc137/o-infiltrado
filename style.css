@@ -218,6 +218,29 @@ button:focus-visible {
   box-shadow: var(--shadow-lg);
 }
 
+.start-topbar {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 6px;
+}
+
+.back-to-site {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(244, 237, 225, 0.04);
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.back-to-site:hover {
+  color: var(--brass);
+  border-color: var(--border-strong);
+}
+
 .start-hero {
   text-align: center;
   margin-bottom: 24px;
